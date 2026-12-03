@@ -1864,6 +1864,13 @@ def build_index_html(destinations: list, check_date_str: str) -> str:
     idx_title = f"WizzTour Slow (slow.wizztour.com) | 전국 무장애·휠체어·부모님 효도·유모차 여행지 {len(destinations)}곳 1초 조회"
     idx_desc = f"한국관광공사 무장애 관광(KorWithService2) 기반 전국 {len(destinations)}개 명소 장애인 주차장·경사로·휠체어 대여·화장실·수유실 유무 실시간 조회 포털."
     idx_og_img = f"{SITE_BASE_URL}/assets/og-image.jpg"
+    idx_ld_json = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "name": "WizzTour Slow", "url": f"{SITE_BASE_URL}/", "description": idx_desc},
+            {"@type": "CollectionPage", "name": idx_title, "url": f"{SITE_BASE_URL}/", "inLanguage": "ko"},
+        ],
+    }, ensure_ascii=False)
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -1886,7 +1893,7 @@ def build_index_html(destinations: list, check_date_str: str) -> str:
   <meta name="twitter:title" content="{idx_title}">
   <meta name="twitter:description" content="{idx_desc}">
   <meta name="twitter:image" content="{idx_og_img}">
-  <script type="application/ld+json">{json.dumps({{"@context": "https://schema.org", "@graph": [{{"@type": "WebSite", "name": "WizzTour Slow", "url": f"{{SITE_BASE_URL}}/", "description": idx_desc}}, {{"@type": "CollectionPage", "name": idx_title, "url": f"{{SITE_BASE_URL}}/", "inLanguage": "ko"}}]}}, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{idx_ld_json}</script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
 {make_common_responsive_css()}
