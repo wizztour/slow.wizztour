@@ -1398,7 +1398,7 @@ def make_related_spots_html(dest: dict, all_destinations: list) -> str:
     <h2 style="margin:0; font-size:18.5px; color:#0f172a; font-weight:800;">
       🧭 함께 가기 좋은 {escape(cur_prov)} · {escape(cur_city)} 무장애 명소 ({len(picks)}선)
     </h2>
-    <a href="{SITE_BASE_URL}/region/{prov_slug}.html" style="font-size:13px; font-weight:800; color:#0f766e; text-decoration:none;">
+    <a href="{SITE_BASE_URL}/region/{prov_slug}" style="font-size:13px; font-weight:800; color:#0f766e; text-decoration:none;">
       {escape(cur_prov)} 전체 무장애 코스 보기 →
     </a>
   </div>
@@ -1418,7 +1418,7 @@ def build_post_page_html(dest: dict, check_date_str: str, all_destinations: list
     province = dest["province"]
     slug = dest["slug"]
     ctid = str(dest.get("contentTypeId") or "12")
-    canonical = f"{SITE_BASE_URL}/posts/{slug}.html"
+    canonical = f"{SITE_BASE_URL}/posts/{slug}"
     tripcom_url = resolve_hotel_affiliate_url(city, province)
 
     merged_bf = dict(dest.get("barrier_free") or {})
@@ -1566,12 +1566,12 @@ def build_post_page_html(dest: dict, check_date_str: str, all_destinations: list
 </head>
 <body>
   <header class="top-nav">
-    <a href="{SITE_BASE_URL}/index.html" style="font-size:17px; color:#ffffff; display:inline-flex; align-items:center; gap:8px;">
+    <a href="{SITE_BASE_URL}/" style="font-size:17px; color:#ffffff; display:inline-flex; align-items:center; gap:8px;">
       <img src="/assets/brand-circle.png" alt="WizzTour Slow" width="28" height="28" style="border-radius:50%; display:block;">
       <span>WizzTour Slow <span style="font-size:12.5px; color:#99f6e4; font-weight:500;">| 무장애·효도·유모차 평지 여행 가이드</span></span>
     </a>
     <div class="top-nav-links">
-      <a href="{SITE_BASE_URL}/index.html">전체 무장애 코스</a>
+      <a href="{SITE_BASE_URL}/">전체 무장애 코스</a>
       <a href="https://www.wizztour.com" target="_blank" rel="noopener">전국 축제 메인</a>
       <a href="https://info.wizztour.com" target="_blank" rel="noopener">캠핑·낚시 지도</a>
       <a href="https://en.wizztour.com" target="_blank" rel="noopener">English Guide</a>
@@ -1654,7 +1654,7 @@ def build_post_page_html(dest: dict, check_date_str: str, all_destinations: list
              style="display:inline-block; background:#ea580c; color:#fff !important; font-weight:800; font-size:14px; padding:11px 22px; border-radius:999px; text-decoration:none;">
             🏨 [{escape(city)}] 무료취소 가능 무장애·효도 숙소 예약하기
           </a>
-          <a href="{SITE_BASE_URL}/index.html"
+          <a href="{SITE_BASE_URL}/"
              style="display:inline-block; background:#0f172a; color:#fff !important; font-weight:700; font-size:14px; padding:11px 20px; border-radius:999px; text-decoration:none;">
             🐢 전국 무장애·효도·유모차 코스 전체 보기
           </a>
@@ -1695,7 +1695,7 @@ def build_region_hub_html(province: str, spots: list, check_date_str: str) -> st
     ad_bottom_html = make_adsense_unit_html(AD_SLOT_BOTTOM, "slow 하단")
     hub_title = f"{province} 무장애·휠체어·유모차·효도 여행지 {len(spots)}곳 전체 조회 | WizzTour Slow"
     hub_desc = f"{province} 지역 {len(spots)}개 관광지·박물관·숙소의 장애인 주차장, 경사로, 휠체어 대여, 장애인 화장실 유무 1초 비교표."
-    canonical = f"{SITE_BASE_URL}/region/{prov_slug}.html"
+    canonical = f"{SITE_BASE_URL}/region/{prov_slug}"
 
     rows = ""
     for i, d in enumerate(spots):
@@ -2075,7 +2075,7 @@ def build_seo_assets(destinations: list, region_slugs: list = None):
 
     main_urls = [f"  <url>\n    <loc>{SITE_BASE_URL}/</loc>\n    <lastmod>{now_lastmod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>"]
     for rslug in (region_slugs or []):
-        main_urls.append(f"  <url>\n    <loc>{SITE_BASE_URL}/region/{rslug}.html</loc>\n    <lastmod>{now_lastmod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.95</priority>\n  </url>")
+        main_urls.append(f"  <url>\n    <loc>{SITE_BASE_URL}/region/{rslug}</loc>\n    <lastmod>{now_lastmod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.95</priority>\n  </url>")
 
     tourism_urls, culture_urls, stay_urls = [], [], []
     max_lastmod = {"sitemap-main.xml": now_lastmod, "sitemap-tourism.xml": BASELINE_UPDATED_AT, "sitemap-culture.xml": BASELINE_UPDATED_AT, "sitemap-stay.xml": BASELINE_UPDATED_AT}
@@ -2170,7 +2170,7 @@ def build_seo_assets(destinations: list, region_slugs: list = None):
         f"# WizzTour Slow (대한민국 무장애 · 부모님 효도 · 유모차 평지 여행 팩트 조회 포털)\n\n"
         f"> WizzTour Slow({SITE_BASE_URL})는 한국관광공사 무장애 관광(KorWithService2) 공공데이터를 기반으로 전국 {len(destinations)}개 이상의 관광지·박물관·무장애 숙소의 장애인 주차장, 경사로, 휠체어 대여, 장애인 화장실, 수유실 유무를 1초 만에 조회할 수 있는 전문 포털입니다.\n\n"
         f"## 주요 시·도별 허브 및 데이터\n"
-        + "\n".join(f"- [{r}.html]({SITE_BASE_URL}/region/{r}.html)" for r in (region_slugs or []))
+        + "\n".join(f"- [{r}.html]({SITE_BASE_URL}/region/{r})" for r in (region_slugs or []))
         + f"\n\n## 대표 무장애 여행지 샘플\n{sample_lines}\n\n"
         f"## 사이트맵 (Sitemap Index)\n- {SITE_BASE_URL}/sitemap.xml\n"
     )
@@ -2562,7 +2562,7 @@ def main():
         for d in destinations
         if str(d.get("contentid") or "") in changed_ids
     ]
-    notify_urls = changed_urls + [f"{SITE_BASE_URL}/"] + [f"{SITE_BASE_URL}/region/{r}.html" for r in region_slugs[:5]]
+    notify_urls = changed_urls + [f"{SITE_BASE_URL}/"] + [f"{SITE_BASE_URL}/region/{r}" for r in region_slugs[:5]]
     notify_google_and_search_engines(notify_urls)
     print(f"🎉 [WizzTour Slow 빌드 완료] index.html, 지역허브 {len(region_slugs)}개, 상세갱신 {written_posts}/{len(destinations)}건, 분할 sitemap.xml, rss.xml, llms.txt 생성 완료!")
 
