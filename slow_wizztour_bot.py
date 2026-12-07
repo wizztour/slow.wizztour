@@ -916,7 +916,7 @@ def fetch_kto_stays_for_slow(city: str, subarea_kw: str = "", limit: int = 3) ->
     """한국관광공사 KorService2(contentTypeId=32)에서 엘리베이터·무장애 가능성이 높은 실존 호텔·리조트만 선별 조회합니다."""
     if not SERVICE_KEY or not city:
         return []
-    queries = [q for q in (f"{subarea_kw} 호텔" if subarea_kw else "", f"{city} 호텔", f"{city} 리조트", city) if q]
+    queries = [q for q in (subarea_kw, city, f"{city}호텔", f"{city}리조트") if q]
     seen_cid = set()
     stays = []
     for q in queries:
@@ -930,7 +930,7 @@ def fetch_kto_stays_for_slow(city: str, subarea_kw: str = "", limit: int = 3) ->
                     "_type": "json",
                     "contentTypeId": "32",
                     "keyword": q,
-                    "numOfRows": 20,
+                    "numOfRows": 60,
                     "pageNo": 1,
                 },
                 timeout=8,
@@ -953,8 +953,9 @@ def fetch_kto_stays_for_slow(city: str, subarea_kw: str = "", limit: int = 3) ->
                 stays.append({
                     "title": t,
                     "addr": str(it.get("addr1") or "").strip(),
+                    "tel": str(it.get("tel") or "").strip(),
                     "image": img,
-                    "url": resolve_hotel_affiliate_url(city, custom_keyword=t),
+                    "contentid": cid,
                 })
                 if len(stays) >= limit:
                     return stays
@@ -965,43 +966,56 @@ def fetch_kto_stays_for_slow(city: str, subarea_kw: str = "", limit: int = 3) ->
 
 def make_slow_hotel_comparison_html(title: str, city: str, hotels: list, check_date_str: str, province: str = "", dest: dict = None) -> str:
     """
-    [정예화된 무장애·효도 숙소 비교표 + 진짜 다른 목적지 트립닷컴 딥링크]
+    [B안: 한국관광공사 공식 호텔·리조트 사진·정보 카드 메인 + 섹션 하단 트립닷컴 단일 비교 버튼 1개]
     - 한옥/펜션/모텔 100% 차단: 엘리베이터·조식당이 갖춰진 실제 호텔·리조트만 노출
-    - 버튼마다 서로 다른 트립닷컴 필터/검색어(실제 호텔명·권역 호텔·리조트·역세권)로 연결
-    - 중복 버튼 도배 제거로 신뢰도·전환율·애드센스 시인성 동시 개선
+    - 중복 제휴 버튼 6개 제거 → KTO 공식 사진·주소·전화번호·네이버지도 위치 확인 카드 3장 + 체크 기준표 + 하단 단일 요금 비교 버튼 1개
     """
     raw_cards = (dest or {}).get("hotel_cards") or SLOW_CITY_HOTELS_CACHE.get((city or "").strip()) or SLOW_CITY_HOTELS_CACHE.get((province or "").strip()) or []
     hotel_cards = [hc for hc in raw_cards if _is_barrier_free_hotel_candidate(str(hc.get("title") or ""))][:3]
     subarea_kw, subarea_label = extract_nearby_subarea(dest or {"title": title, "city": city})
-    tbody_rows = ""
-    btn_colors = ["#0f766e", "#2563eb", "#ea580c"]
-    row_queries = [
-        f"{subarea_kw or city} 호텔",
-        f"{city} 리조트",
-        f"{city}역 호텔",
-    ]
-    btn_labels = [
-        f"{subarea_label or city} 호텔 검색",
-        f"{city} 리조트·콘도 검색",
-        f"{city} 역세권 호텔 검색",
-    ]
+    city_trip_url = resolve_hotel_affiliate_url(city, province)
 
+    stay_cards_html = ""
+    if hotel_cards:
+        hc_items = ""
+        for hc in hotel_cards[:3]:
+            hc_title = str(hc.get("title") or "")
+            hc_img = str(hc.get("image") or "").replace("http://", "https://")
+            hc_addr = str(hc.get("addr") or city)
+            hc_tel = str(hc.get("tel") or "").strip()
+            naver_map_url = f"https://map.naver.com/p/search/{quote(f'{city} {hc_title}'.strip())}"
+            img_tag = f'<img src="{escape(hc_img)}" alt="{escape(hc_title)} 외관 공식 사진" loading="lazy" style="width:100%; height:148px; object-fit:cover; display:block;">' if hc_img else ""
+            tel_line = f'<div style="font-size:12px; color:#475569;">📞 {escape(hc_tel)}</div>' if hc_tel else '<div style="font-size:12px; color:#64748b;">🛏️ 엘리베이터·장애인 객실 여부 사전 문의 권장</div>'
+            hc_items += f"""
+        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; display:flex; flex-direction:column;">
+          {img_tag}
+          <div style="padding:12px 13px; display:flex; flex-direction:column; gap:5px; flex:1;">
+            <span style="font-size:11.5px; color:#0f766e; font-weight:800;">📍 {escape(hc_addr[:32])}</span>
+            <div style="font-size:15px; font-weight:800; color:#0f172a; line-height:1.35;">{escape(hc_title)}</div>
+            {tel_line}
+            <a href="{escape(naver_map_url)}" target="_blank" rel="noopener"
+               style="margin-top:auto; display:block; text-align:center; background:#f1f5f9; color:#0f172a !important; border:1px solid #cbd5e1; font-weight:700; font-size:12.5px; padding:7px 10px; border-radius:8px; text-decoration:none;">
+              🗺️ 위치·후기 지도에서 보기 →
+            </a>
+          </div>
+        </div>
+            """.strip()
+        stay_cards_html = f"""
+  <div style="margin:14px 0 18px 0;">
+    <div style="font-size:14.8px; font-weight:800; color:#0f172a; margin-bottom:10px;">
+      🏨 {escape(title)} 인근 검증된 호텔·리조트 (한국관광공사 공식 데이터)
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:12px;">
+      {hc_items}
+    </div>
+  </div>
+""".strip()
+
+    tbody_rows = ""
     for i, h in enumerate(hotels[:3]):
         bg = "#ffffff" if i % 2 == 0 else "#f8fafc"
-        color = btn_colors[i % len(btn_colors)]
-        b_label = btn_labels[i % len(btn_labels)]
         real_hc = hotel_cards[i] if i < len(hotel_cards) else None
-        if real_hc and real_hc.get("title"):
-            row_url = resolve_tripcom_specific_hotel_url(
-                real_hc["title"], city, province,
-                tc_cid=real_hc.get("tripcom_city_id", ""),
-                tc_hid=real_hc.get("tripcom_hotel_id", ""),
-            )
-            display_hotel_name = real_hc["title"]
-            b_label = f"{display_hotel_name[:12]} 요금 보기"
-        else:
-            row_url = resolve_hotel_affiliate_url(city, province, custom_keyword=row_queries[i % len(row_queries)])
-            display_hotel_name = h.get("name", "")
+        display_hotel_name = real_hc["title"] if (real_hc and real_hc.get("title")) else h.get("name", "")
         type_txt = h.get("type", "")
         if i == 0 and subarea_label and subarea_kw != city:
             type_txt = f"① {subarea_label} 인접 무장애·특급 호텔"
@@ -1017,77 +1031,35 @@ def make_slow_hotel_comparison_html(title: str, city: str, hotels: list, check_d
           <td style="padding:11px 12px; border:1px solid #e2e8f0; color:#475569;">
             체크인 날짜별 잔여 객실 · 조식 포함 · 무료취소 기한 사전 확인 권장
           </td>
-          <td style="padding:11px 12px; border:1px solid #e2e8f0; text-align:center;">
-            <a href="{escape(row_url)}" target="_blank" rel="nofollow sponsored noopener"
-               style="display:inline-block; background:{color}; color:#ffffff !important; font-weight:700; font-size:12.5px; padding:8px 12px; border-radius:8px; text-decoration:none;">
-              {escape(b_label)} →
-            </a>
-          </td>
         </tr>
         """.strip()
-
-    stay_cards_html = ""
-    if hotel_cards:
-        hc_items = ""
-        for hc in hotel_cards[:3]:
-            hc_title = str(hc.get("title") or "")
-            hc_img = str(hc.get("image") or "").replace("http://", "https://")
-            hc_addr = str(hc.get("addr") or city)
-            hc_url = resolve_tripcom_specific_hotel_url(
-                hc_title, city, province,
-                tc_cid=hc.get("tripcom_city_id", ""),
-                tc_hid=hc.get("tripcom_hotel_id", ""),
-            )
-            img_tag = f'<img src="{escape(hc_img)}" alt="{escape(hc_title)}" loading="lazy" style="width:100%; height:136px; object-fit:cover; display:block;">' if hc_img else ""
-            hc_items += f"""
-        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; display:flex; flex-direction:column;">
-          {img_tag}
-          <div style="padding:11px 12px; display:flex; flex-direction:column; gap:5px; flex:1;">
-            <span style="font-size:11px; color:#0f766e; font-weight:800;">📍 {escape(hc_addr[:26])}</span>
-            <div style="font-size:14.5px; font-weight:800; color:#0f172a; line-height:1.35;">{escape(hc_title)}</div>
-            <a href="{escape(hc_url)}" target="_blank" rel="nofollow sponsored noopener"
-               style="margin-top:auto; display:block; text-align:center; background:#0f766e; color:#ffffff !important; font-weight:800; font-size:12.5px; padding:8px 10px; border-radius:8px; text-decoration:none;">
-              🏨 {escape(hc_title[:10])} 객실 확인 →
-            </a>
-          </div>
-        </div>
-            """.strip()
-        stay_cards_html = f"""
-  <div style="margin:14px 0 12px 0;">
-    <div style="font-size:14.5px; font-weight:800; color:#0f172a; margin-bottom:10px;">
-      🏨 {escape(title)} 인근 검증된 호텔·리조트 (공식 사진 · 숙소명 직결)
-    </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:10px;">
-      {hc_items}
-    </div>
-  </div>
-""".strip()
 
     return f"""
 <section id="slow-hotel-comparison" style="margin:26px 0; padding:20px 18px; background:#ffffff; border:2px solid #0f766e; border-radius:16px; box-shadow:0 6px 18px rgba(15,118,110,0.08);">
   <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; border-bottom:2px solid #f1f5f9; padding-bottom:10px; margin-bottom:12px;">
     <h2 style="margin:0; font-size:20px; color:#0f172a; font-weight:800;">
-      🏨 {escape(subarea_label or city)} 무장애·부모님 효도·유모차 숙소 권역 비교표
+      🏨 {escape(subarea_label or city)} 무장애·부모님 효도·유모차 숙소 안내
     </h2>
     <span style="font-size:12.5px; color:#475569; background:#f8fafc; padding:4px 10px; border-radius:999px; border:1px solid #e2e8f0;">
-      📅 정보·조건 확인 시점: {escape(check_date_str)} 확인 기준
+      📅 정보 확인일: {escape(check_date_str)} (한국관광공사 기준)
     </span>
   </div>
 
   <p style="margin:0 0 12px 0; font-size:14.2px; color:#334155; line-height:1.65;">
-    휠체어 이용자나 무릎이 약하신 부모님, 유모차 동반 가족에게 숙소 선택의 <strong>1순위 기준</strong>은 단순 최저가가 아니라
+    휠체어 이용자나 무릎이 약하신 부모님, 유모차 동반 가족에게 숙소 선택의 <strong>1순위 기준</strong>은
     <strong>① 엘리베이터 및 출입구 무경사 여부, ② 장애인 전용 객실(욕실 안전바·넓은 문폭) 또는 침대형 패밀리룸, ③ 1층 조식당 동선 및 무료취소 조건</strong>입니다.
   </p>
 
-  <p class="mobile-scroll-hint">↔ 표를 좌우로 밀어서 전체 조건·예약 버튼을 확인하세요</p>
+  {stay_cards_html}
+
+  <p class="mobile-scroll-hint">↔ 표를 좌우로 밀어서 전체 숙소 체크 기준을 확인하세요</p>
   <div style="overflow-x:auto; margin:14px 0;">
-    <table style="width:100%; border-collapse:collapse; font-size:13.8px; text-align:left; min-width:540px;">
+    <table style="width:100%; border-collapse:collapse; font-size:13.8px; text-align:left; min-width:480px;">
       <thead>
         <tr style="background:#0f172a; color:#ffffff;">
           <th style="padding:11px 12px; border:1px solid #334155;">숙소 유형 &amp; 추천 권역</th>
           <th style="padding:11px 12px; border:1px solid #334155;">무장애·효도·유모차 핵심 강점 (1순위 기준)</th>
           <th style="padding:11px 12px; border:1px solid #334155;">예약 전 필수 체크 조건</th>
-          <th style="padding:11px 12px; border:1px solid #334155; text-align:center;">맞춤 검색 바로가기</th>
         </tr>
       </thead>
       <tbody>
@@ -1096,12 +1068,20 @@ def make_slow_hotel_comparison_html(title: str, city: str, hotels: list, check_d
     </table>
   </div>
 
-  {stay_cards_html}
-
-  <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; font-size:13.2px; color:#78350f; margin:10px 0 0 0; line-height:1.6;">
+  <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; font-size:13.2px; color:#78350f; margin:10px 0 16px 0; line-height:1.6;">
     💡 <strong>무장애·효도 숙소 예약 전 2가지 실전 팁</strong><br>
-    • <strong>① 엘리베이터·무단차 구조 우선 확인</strong>: 구형 펜션·한옥 대신 엘리베이터와 1층 조식당 동선이 검증된 호텔·리조트 위주로 필터링해 두었습니다.<br>
+    • <strong>① 엘리베이터·무단차 구조 우선 확인</strong>: 구형 펜션·한옥 대신 엘리베이터와 1층 조식당 동선이 검증된 호텔·리조트 위주로 안내해 드립니다.<br>
     • <strong>② 희소한 '장애인 객실·저층 패밀리룸' 무료취소 선점</strong>: 호텔당 장애인 전용 객실(Accessible Room)과 저층 트윈룸은 소수이므로 무료취소 조건으로 먼저 확보해 두면 일정 변경 부담이 없습니다.
+  </div>
+
+  <div style="text-align:center; padding-top:4px;">
+    <a href="{escape(city_trip_url)}" target="_blank" rel="nofollow sponsored noopener"
+       style="display:inline-block; background:#0f766e; color:#ffffff !important; font-weight:800; font-size:14.5px; padding:12px 24px; border-radius:10px; text-decoration:none; box-shadow:0 4px 10px rgba(15,118,110,0.2);">
+      🏨 [{escape(city)}] 전체 호텔 날짜별 요금 비교 (트립닷컴) →
+    </a>
+    <p style="margin:7px 0 0 0; font-size:11.8px; color:#64748b;">
+      ※ 트립닷컴 파트너스 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 제공받을 수 있습니다. (추가 비용 없음)
+    </p>
   </div>
 </section>
 """.strip()
@@ -1725,7 +1705,7 @@ def build_post_page_html(dest: dict, check_date_str: str, all_destinations: list
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">{tags_html}</div>
       <h1>{escape(seo_title)}</h1>
       <div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:10px; padding:12px 15px; margin:0 0 14px 0; font-size:14px; color:#0f172a; font-weight:700; line-height:1.55;">
-        📢 이 글에는 트립닷컴 파트너스·세시간전·쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로 수수료가 발생하는 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료가 지급됩니다. (추가 비용 없음)
+        📢 이 글에는 트립닷컴 파트너스·쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로 수수료가 발생하는 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료가 지급됩니다. (추가 비용 없음)
       </div>
       <p style="font-size:13.5px; color:#64748b; margin:0 0 16px 0;">
         📍 위치: {escape(dest.get('addr', ''))} &nbsp;|&nbsp; 📅 데이터 확인일: {escape(spot_check_date)} (한국관광공사 열린관광·KorWithService2·집중률 API 기준)
