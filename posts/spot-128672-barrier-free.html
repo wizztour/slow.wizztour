@@ -30,18 +30,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing:border-box; }
+    html, body { max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; word-break:keep-all; overflow-wrap:break-word; }
     img { max-width:100%; height:auto; }
+    div:has(> table) { max-width:100%; overflow-x:auto !important; -webkit-overflow-scrolling:touch; border-radius:12px; }
+    div:has(> table)::-webkit-scrollbar, .top-nav-links::-webkit-scrollbar { height:4px; }
     .top-nav-links { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
     .mobile-scroll-hint { display:none; font-size:12px; color:#0f766e; font-weight:700; margin:0 0 6px 0; }
     @media (max-width: 640px) {
+      input, select, textarea { font-size:16px !important; }
+      table th, table td { white-space:nowrap; font-size:13.5px !important; }
       .top-nav { padding:12px 14px !important; gap:8px !important; }
-      .top-nav-links { width:100%; font-size:13px; gap:8px 12px !important; }
+      .top-nav-links { width:100%; font-size:13.5px; gap:8px 12px !important; scrollbar-width:none; -ms-overflow-style:none; }
+      .top-nav-links::-webkit-scrollbar { display:none; }
       .container { padding:16px 12px 44px !important; }
       .card { padding:18px 14px !important; border-radius:14px !important; }
       .hero { padding:26px 14px 24px !important; }
       .hero h1 { font-size:22px !important; line-height:1.35 !important; }
-      .hero p { font-size:13.8px !important; margin-bottom:16px !important; }
-      .filter-btn { padding:7px 12px !important; font-size:12.5px !important; }
+      .hero p { font-size:14px !important; margin-bottom:16px !important; }
+      .filter-btn { padding:8px 13px !important; font-size:13px !important; min-height:40px; }
       #gridHeading { font-size:18px !important; }
       h1 { font-size:21px !important; line-height:1.38 !important; }
       h2 { font-size:17.5px !important; line-height:1.4 !important; }
@@ -59,12 +65,12 @@
 </head>
 <body>
   <header class="top-nav">
-    <a href="https://slow.wizztour.com/index" style="font-size:17px; color:#ffffff; display:inline-flex; align-items:center; gap:8px;">
+    <a href="https://slow.wizztour.com/" style="font-size:17px; color:#ffffff; display:inline-flex; align-items:center; gap:8px;">
       <img src="/assets/brand-circle.png" alt="WizzTour Slow" width="28" height="28" style="border-radius:50%; display:block;">
       <span>WizzTour Slow <span style="font-size:12.5px; color:#99f6e4; font-weight:500;">| 무장애·효도·유모차 평지 여행 가이드</span></span>
     </a>
     <div class="top-nav-links">
-      <a href="https://slow.wizztour.com/index">전체 무장애 코스</a>
+      <a href="https://slow.wizztour.com/">전체 무장애 코스</a>
       <a href="https://www.wizztour.com" target="_blank" rel="noopener">전국 축제 메인</a>
       <a href="https://info.wizztour.com" target="_blank" rel="noopener">캠핑·낚시 지도</a>
       <a href="https://en.wizztour.com" target="_blank" rel="noopener">English Guide</a>
@@ -79,7 +85,7 @@
         📢 이 글에는 트립닷컴 파트너스·세시간전·쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로 수수료가 발생하는 링크가 포함되어 있으며, 예약·구매 시 일정액의 수수료가 지급됩니다. (추가 비용 없음)
       </div>
       <p style="font-size:13.5px; color:#64748b; margin:0 0 16px 0;">
-        📍 위치: 경상남도 진주시 남강로1번길 96-6 (판문동) &nbsp;|&nbsp; 📅 데이터 확인일: 2026년 11월 21일 (한국관광공사 열린관광·공식 무장애 안내·집중률 API 기준)
+        📍 위치: 경상남도 진주시 남강로1번길 96-6 (판문동) &nbsp;|&nbsp; 📅 데이터 확인일: 2026년 11월 21일 (한국관광공사 열린관광·KorWithService2·집중률 API 기준)
       </p>
 
       <div style="background:#ecfdf5; border-left:4px solid #0d9488; padding:14px 16px; border-radius:8px; font-weight:700; color:#065f46; margin-bottom:20px;">
@@ -124,147 +130,24 @@
     <span style="font-size:11.5px; color:#9a3412;">※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
   </div>
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px;">
-    <a href="https://link.coupang.com/re/AFFSRP?lptag=AF2307983&amp;pageKey=%EC%B4%88%EA%B2%BD%EB%9F%89%20%EC%A0%91%EC%9D%B4%EC%8B%9D%20%ED%9C%B4%EB%8C%80%EC%9A%A9%20%ED%9C%A0%EC%B2%B4%EC%96%B4" target="_blank" rel="nofollow sponsored noopener" style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#ffffff; border:1px solid #fdba74; border-radius:10px; padding:10px 14px; text-decoration:none; color:#0f172a; font-weight:800; font-size:13.5px;"><span>🦽 초경량 접이식 휠체어</span><span style="background:#0f766e; color:#ffffff; font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;">최저가 보기 →</span></a><a href="https://link.coupang.com/re/AFFSRP?lptag=AF2307983&amp;pageKey=%EC%A7%80%ED%8C%A1%EC%9D%B4%20%EC%A0%91%EC%9D%B4%EC%8B%9D%20%EC%9D%98%EC%9E%90" target="_blank" rel="nofollow sponsored noopener" style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#ffffff; border:1px solid #fdba74; border-radius:10px; padding:10px 14px; text-decoration:none; color:#0f172a; font-weight:800; font-size:13.5px;"><span>🪑 지팡이 접이식 휴대의자</span><span style="background:#ea580c; color:#ffffff; font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;">최저가 보기 →</span></a>
+    <a href="https://link.coupang.com/a/jhc3SCSPF6" target="_blank" rel="nofollow sponsored noopener" style="display:flex; align-items:center; gap:11px; background:#ffffff; border:1px solid #fdba74; border-radius:12px; padding:10px 12px; text-decoration:none; color:#0f172a; box-shadow:0 2px 6px rgba(154,52,18,0.06);"><img src="https://ads-partners.coupang.com/image1/PCsbkiDghSDDcPXyPEAGCF-PmkyJ-f8-3MYuell8KMAWuopBoGWOAaqTHE9oBmmPe6iyeZULPu86fA9tkLTiBNoLrvwcwXdUt8h2uVB2ZYQO9VsOyHEpGGDRXow1Y6Ap4jjRBabQPGr3KJZRWIKl9qKEgEoHnoA84kwnafo-QK9DblBWswKZpvO8n7ewHKQ-SvfcA2lJP2USlJKuTLAdZBj0uCBtZqb4AvSzIW5yo1URvF5eVQya-yQzBjkY5X9T-C8io4ljjS_U8mkq6UZ2Bl-cCTdVMOASMRVvIJG-8HqNNCKGICjykEsxyaiPFieRQ8PTb_I9sIhcH1oLF506bTkTQ4H85cZtO50GaxsrYD9A_FBRBdNrh3bb5Gw4pvPtVEFI6CCdzlFQMeFjnMOznGXzngYfV8K6_m1o733R6aiGnqpaOKmj0PnLVPCdjIyR7Vq_77ZFwvyb21O8S9-SrqpazIqEikmuNAC3uGvN-zkQtrfzwrUSr-4A2aumjedoMUG5Z6xUgk8zkZsHUdaEQ5HV71C8zuSH2THQmGvDJg==" alt="바퀴달린 의자 누을 헤드레스트 등받이 초경량 접이식 바퀴의자 휴대용" loading="lazy" style="width:62px; height:62px; object-fit:cover; border-radius:8px; flex-shrink:0; border:1px solid #f1f5f9;"><div style="min-width:0; flex:1;"><div style="font-size:13px; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🦽 초경량 접이식 휴대용 휠체어</div><div style="font-size:11.5px; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px;">바퀴달린 의자 누을 헤드레스트 등받이 초경량 접이식 바퀴의자 </div><div style="font-size:13.5px; font-weight:900; color:#dc2626; margin-top:2px;">66,400원</div></div><span style="background:#0f766e; color:#ffffff; font-size:11.5px; font-weight:800; padding:6px 10px; border-radius:999px; white-space:nowrap;">쿠팡 보기 →</span></a><a href="https://link.coupang.com/a/jhc3SNkAvI" target="_blank" rel="nofollow sponsored noopener" style="display:flex; align-items:center; gap:11px; background:#ffffff; border:1px solid #fdba74; border-radius:12px; padding:10px 12px; text-decoration:none; color:#0f172a; box-shadow:0 2px 6px rgba(154,52,18,0.06);"><img src="https://ads-partners.coupang.com/image1/ddOSnp97FeW1WQwndRLhL_jLoNL7fT4Lbo_L82k6QfGsLv5DhZjcUJ7t3g84A0JFdu10fv0Oc1d_6ksXZxdr9Q9J-D7X098Z3guUggssSpdS7fSL8FWDvkow5FcqWXoiiewYw4I3AZg3ajOaxDpiUZ5Iaa2Vu1yIJy1CQ9GetJGLN7EH1l3gF5sUHZIxPUMeBCxhGM5HdUtZtHNoYKGq18E9s3b801rv6UdxWKZJMpJht4cfBrC9SX4B7MMFDPdMOWkPlCDNm2E2uOmFXKobH3Ot0aTTkeq2wh86OaNAXfArZwZgsbW66pUHFATc7wOMffgzVDiO98n7njx7SvZGueo2fmpnVwN9lWkEXpXPFB0JAa5KZU6mkxeShA0sklYZ_vywi-ATDK-KyLv7lOH5e0AugVtTkAX_qqF9oclvyiNthLwAf9ralMSCjrNX74CkIiEP6bv_Cb3uKOWha9Vr4Jj6bnBU-8J24wCHof_K6ehAwBdXYpW2EPJSArtvFWC7knLfo3I4MLkHtLkE6bvPxmmru5YZbaM=" alt="무릎통증 러닝 등산 여성 남성 무릎보호대, 블랙, 1세트" loading="lazy" style="width:62px; height:62px; object-fit:cover; border-radius:8px; flex-shrink:0; border:1px solid #f1f5f9;"><div style="min-width:0; flex:1;"><div style="font-size:13px; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🦵 부모님 산책용 무릎보호대</div><div style="font-size:11.5px; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px;">무릎통증 러닝 등산 여성 남성 무릎보호대, 블랙, 1세트</div><div style="font-size:13.5px; font-weight:900; color:#dc2626; margin-top:2px;"><span style="background:#eff6ff; color:#1d4ed8; font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:4px;">🚀 로켓배송</span> 9,900원</div></div><span style="background:#ea580c; color:#ffffff; font-size:11.5px; font-weight:800; padding:6px 10px; border-radius:999px; white-space:nowrap;">쿠팡 보기 →</span></a>
   </div>
 </section>
 
       <img src="https://tong.visitkorea.or.kr/cms/resource/25/3065525_image2_1.jpg" alt="진양호공원 무장애 평지 산책로" loading="lazy" style="width:100%; max-height:420px; object-fit:cover; border-radius:14px; margin-bottom:20px;">
 
-      <!-- [STEP 6 - 1차 링크 배치: 선택 이유 직후 무장애 숙소 & 지도 빠른 확인 CTA] -->
-      <h3>1. 진양호공원, 휠체어·부모님 효도·유모차 여행지로 선택한 1순위 기준</h3>
+      <!-- 본문 가이드 (중복 12대 픽토그램 성적표·중복 상단 호텔 CTA 제거로 가독성 및 애드센스 시인성 극대화) -->
+      <h3>1. 진양호공원, 휠체어·부모님 효도·유모차 평지 산책 핵심 기준</h3>
 <p style="line-height:1.75; color:#334155; margin-bottom:14px;">
-  몸이 불편하신 가족이나 무릎 관절이 약하신 부모님, 혹은 유모차를 태운 아이와 함께 여행을 준비할 때 가장 걱정되는 것은 '현장에 도착했는데 계단이나 급경사 때문에 되돌아오게 되는 상황'입니다.
-  한국관광공사 무장애 관광(열린관광) 공식 기준을 확인해 본 결과, <strong>진양호공원</strong>은(는) <strong>출입구까지 턱이 없어 휠체어 접근 가능함</strong>와 <strong>장애인 주차장 있음_무장애 편의시설</strong>이 체계적으로 갖춰져 있어 보행 약자 동반 시 실패 확률이 가장 낮은 1순위 코스로 선별했습니다.
+  무릎이 약하신 부모님이나 휠체어·유모차 동반 나들이에서 가장 중요한 조건은 '주차장부터 산책로까지 계단 없이 이어지는가'입니다.
+  한국관광공사 무장애 관광 공식 기준을 확인해 본 결과, <strong>진양호공원</strong>은 <strong>출입구까지 턱이 없어 휠체어 접근 가능함</strong> 및 <strong>장애인 주차장 있음_무장애 편의시설</strong>이 갖춰져 있어 보행 약자와 함께 천천히 둘러보기 좋습니다.
 </p>
 
-<h3>2. 주차장부터 산책로·화장실까지: 공식 무장애 데이터로 확인한 실전 동선</h3>
+<h3>2. 주차장부터 산책로·화장실까지 실전 동선 안내</h3>
 <p style="line-height:1.75; color:#334155; margin-bottom:14px;">
-  진양호공원은(는) 한국관광공사 무장애 여행정보(공식 무장애 안내)에서 장애인 주차장·접근로·화장실 등 보행 편의시설이 확인된 경남 진주 대표 무장애 나들이 명소입니다.
-  특히 현장 안내 기준 <strong>휠체어 대여</strong> 및 <strong>장애인 화장실 있음</strong>이 산책 동선 가까이에 배치되어 있어, 장시간 외출 시에도 보호자와 동반 가족 모두 심리적 여유를 가지고 천천히 풍경을 감상할 수 있습니다.
+  진양호공원은(는) 한국관광공사 무장애 여행정보(KorWithService2)에서 장애인 주차장·접근로·화장실 등 보행 편의시설이 확인된 경남 진주 대표 무장애 나들이 명소입니다.
+  현장 기준 <strong>휠체어 이용 가능 동선</strong> · <strong>장애인 화장실 있음</strong> 시설이 동선 가까이에 마련되어 있으며, 주말 오후 혼잡을 피해 오전 시간대에 방문한 뒤 인근 검증된 호텔(<strong>진주 중심권 4~5성급 무장애·특급 호텔</strong> 등)에서 여유롭게 쉬어가는 일정을 추천합니다.
 </p>
-
-<h3>3. 솔직하게 짚어보는 아쉬운 점과 그럼에도 이 코스를 추천하는 이유</h3>
-<p style="line-height:1.75; color:#334155; margin-bottom:14px;">
-  솔직히 주말 오후 피크 시간대의 주차장 혼잡이나, 관광지 주변 오래된 구형 펜션·식당들의 계단·문턱 구조는 아쉬운 점입니다.
-  다만 저는 <strong>'계단과 급경사 없이 온 가족이 나란히 평지 산책을 즐길 수 있는가'</strong>라는 1순위 조건을 더 중요하게 봤습니다.
-  제 여행 기준에서는 혼잡한 오후 대신 오전 시간대에 여유롭게 산책하고, 숙소는 문턱 없는 엘리베이터와 장애인·어르신 편의시설이 검증된 인근 호텔(<strong>진주 중심권 4~5성급 무장애·특급 호텔</strong> 등)을 거점으로 잡는 방식이기 때문에, 이 부분은 충분히 해결할 수 있다고 판단했습니다.
-</p>
-      <div style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:12px; padding:16px 18px; margin:20px 0; text-align:center;">
-        <p style="margin:0 0 10px 0; font-size:14.5px; color:#134e4a; font-weight:700;">
-          💡 진주 방문 날, 엘리베이터·장애인객실·1층 조식이 갖춰진 숙소가 남아 있는지 먼저 확인해 보세요!
-        </p>
-        <a href="https://kr.trip.com/hotels/list?city=6908&display=%EC%A7%84%EC%A3%BC&optionId=6908&optionType=City&optionName=%EC%A7%84%EC%A3%BC&allianceid=6574450&sid=336748469&trip_sub1=slow_wizztour&curr=KRW&locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
-           style="display:inline-block; background:#0f766e; color:#ffffff !important; font-weight:800; font-size:14.5px; padding:11px 22px; border-radius:999px; text-decoration:none;">
-          🏨 [진주] 무장애·부모님 효도 호텔 객실 조건 확인하고 예약하기
-        </a>
-      </div>
-
-      <!-- 12대 무장애 픽토그램 성적표 -->
-      <section id="barrier-free-pictograms" style="margin:26px 0; padding:22px 20px; background:linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%); border:1px solid #bbf7d0; border-radius:16px;">
-  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
-    <div>
-      <span style="display:inline-block; background:#15803d; color:#fff; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:6px;">
-        ♿ 한국관광공사 열린관광·무장애(KorWithService1) 기준
-      </span>
-      <h2 style="margin:0; font-size:20px; color:#0f172a; font-weight:800;">
-        진양호공원 무장애·효도·유모차 편의시설 12대 픽토그램 성적표
-      </h2>
-    </div>
-    <span style="font-size:12.5px; color:#047857; background:#ffffff; padding:5px 12px; border-radius:999px; border:1px solid #86efac; font-weight:700;">
-      ✅ 4/12개 핵심 편의시설 확인 (2026년 11월 21일)
-    </span>
-  </div>
-  <p style="margin:0 0 16px 0; font-size:14px; color:#334155; line-height:1.6;">
-    휠체어 이용자, 무릎 관절이 약하신 부모님, 유모차 동반 가족이 출발 전 가장 먼저 확인해야 할 <strong>주차장·경사로·화장실·엘리베이터·보조견·유모차</strong> 공식 점검표입니다.
-  </p>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px;">
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🅿️ 장애인 주차구역</span>
-            <span style="background:#dcfce7; color:#15803d; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px;">✔ 확인완료</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">장애인 주차장 있음_무장애 편의시설</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 지체·휠체어</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🛤️ 무장애 접근로/단차제거</span>
-            <span style="background:#dcfce7; color:#15803d; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px;">✔ 확인완료</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">출입구까지 턱이 없어 휠체어 접근 가능함</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 지체·유모차</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🚪 주출입구 경사로/평지</span>
-            <span style="background:#dcfce7; color:#15803d; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px;">✔ 확인완료</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">주출입구는 턱이 없어 휠체어 접근 가능함</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 지체·어르신</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🦽 휠체어 대여</span>
-            <span style="background:#f1f5f9; color:#64748b; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;">현장문의</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">방문 전 현장 안내소 확인 권장</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 지체·어르신</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🛗 장애인 엘리베이터</span>
-            <span style="background:#f1f5f9; color:#64748b; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;">현장문의</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">방문 전 현장 안내소 확인 권장</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 지체·유모차</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🚻 장애인 전용 화장실</span>
-            <span style="background:#dcfce7; color:#15803d; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px;">✔ 확인완료</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">장애인 화장실 있음</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 공통 필수</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🛏️ 인근 장애인객실/무단차숙소</span>
-            <span style="background:#f1f5f9; color:#64748b; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;">현장문의</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">방문 전 현장 안내소 확인 권장</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 숙박 핵심</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">⠿ 점자블록/시각안내</span>
-            <span style="background:#f1f5f9; color:#64748b; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;">현장문의</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">방문 전 현장 안내소 확인 권장</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 시각장애</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🐕‍🦺 보조견 동반 가능</span>
-            <span style="background:#f1f5f9; color:#64748b; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;">현장문의</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">방문 전 현장 안내소 확인 권장</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 시각·청각</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🎧 오디오가이드(Odii)</span>
-            <span style="background:#f1f5f9; color:#64748b; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;">현장문의</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">방문 전 현장 안내소 확인 권장</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 시각·해설</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">👶 유모차 대여/평지이동</span>
-            <span style="background:#f1f5f9; color:#64748b; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;">현장문의</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">방문 전 현장 안내소 확인 권장</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 영유아 가족</div>
-        </div><div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; color:#0f172a;">🍼 수유실/기저귀교환대</span>
-            <span style="background:#f1f5f9; color:#64748b; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;">현장문의</span>
-          </div>
-          <div style="font-size:12.8px; color:#334155; line-height:1.5;">방문 전 현장 안내소 확인 권장</div>
-          <div style="font-size:11px; color:#64748b; margin-top:auto;">대상: 영유아 가족</div>
-        </div>
-  </div>
-</section>
 
       <!-- KTO 빅데이터 혼잡도 골든타임 & 1층 무장애 관광음식 -->
       <section id="kto-bigdata-crowd-care" style="margin:24px 0; padding:20px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:16px;">
@@ -352,7 +235,7 @@
       </div>
 
       <!-- [STEP 3 & STEP 6 - 2차 링크 배치: 무장애·효도 호텔 3단 비교표] -->
-      <section id="slow-hotel-comparison" style="margin:30px 0; padding:22px 20px; background:#ffffff; border:2px solid #0f766e; border-radius:16px; box-shadow:0 6px 18px rgba(15,118,110,0.08);">
+      <section id="slow-hotel-comparison" style="margin:26px 0; padding:20px 18px; background:#ffffff; border:2px solid #0f766e; border-radius:16px; box-shadow:0 6px 18px rgba(15,118,110,0.08);">
   <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; border-bottom:2px solid #f1f5f9; padding-bottom:10px; margin-bottom:12px;">
     <h2 style="margin:0; font-size:20px; color:#0f172a; font-weight:800;">
       🏨 진주 인접 중심권 무장애·부모님 효도·유모차 숙소 권역 비교표
@@ -375,7 +258,7 @@
           <th style="padding:11px 12px; border:1px solid #334155;">숙소 유형 &amp; 추천 권역</th>
           <th style="padding:11px 12px; border:1px solid #334155;">무장애·효도·유모차 핵심 강점 (1순위 기준)</th>
           <th style="padding:11px 12px; border:1px solid #334155;">예약 전 필수 체크 조건</th>
-          <th style="padding:11px 12px; border:1px solid #334155; text-align:center;">권역별 요금 확인</th>
+          <th style="padding:11px 12px; border:1px solid #334155; text-align:center;">맞춤 검색 바로가기</th>
         </tr>
       </thead>
       <tbody>
@@ -391,9 +274,9 @@
             체크인 날짜별 잔여 객실 · 조식 포함 · 무료취소 기한 사전 확인 권장
           </td>
           <td style="padding:11px 12px; border:1px solid #e2e8f0; text-align:center;">
-            <a href="https://kr.trip.com/hotels/list?city=6908&amp;display=%EC%A7%84%EC%A3%BC&amp;optionId=6908&amp;optionType=City&amp;optionName=%EC%A7%84%EC%A3%BC&amp;allianceid=6574450&amp;sid=336748469&amp;trip_sub1=slow_wizztour&amp;curr=KRW&amp;locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
+            <a href="https://kr.trip.com/hotels/list?city=6908&amp;display=%EC%A7%84%EC%A3%BC&amp;keyword=%EC%A7%84%EC%A3%BC%20%ED%98%B8%ED%85%94&amp;searchWord=%EC%A7%84%EC%A3%BC%20%ED%98%B8%ED%85%94&amp;allianceid=6574450&amp;sid=336748469&amp;trip_sub1=slow_wizztour&amp;curr=KRW&amp;locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
                style="display:inline-block; background:#0f766e; color:#ffffff !important; font-weight:700; font-size:12.5px; padding:8px 12px; border-radius:8px; text-decoration:none;">
-              진주 인접 중심권 인접 호텔 보기 →
+              진주 인접 중심권 호텔 검색 →
             </a>
           </td>
         </tr><tr style="background:#f8fafc;">
@@ -408,9 +291,9 @@
             체크인 날짜별 잔여 객실 · 조식 포함 · 무료취소 기한 사전 확인 권장
           </td>
           <td style="padding:11px 12px; border:1px solid #e2e8f0; text-align:center;">
-            <a href="https://kr.trip.com/hotels/list?city=6908&amp;display=%EC%A7%84%EC%A3%BC&amp;optionId=6908&amp;optionType=City&amp;optionName=%EC%A7%84%EC%A3%BC&amp;allianceid=6574450&amp;sid=336748469&amp;trip_sub1=slow_wizztour&amp;curr=KRW&amp;locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
+            <a href="https://kr.trip.com/hotels/list?city=6908&amp;display=%EC%A7%84%EC%A3%BC&amp;keyword=%EC%A7%84%EC%A3%BC%20%EB%A6%AC%EC%A1%B0%ED%8A%B8&amp;searchWord=%EC%A7%84%EC%A3%BC%20%EB%A6%AC%EC%A1%B0%ED%8A%B8&amp;allianceid=6574450&amp;sid=336748469&amp;trip_sub1=slow_wizztour&amp;curr=KRW&amp;locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
                style="display:inline-block; background:#2563eb; color:#ffffff !important; font-weight:700; font-size:12.5px; padding:8px 12px; border-radius:8px; text-decoration:none;">
-              진주 추천 숙소·리조트 보기 →
+              진주 리조트·콘도 검색 →
             </a>
           </td>
         </tr><tr style="background:#ffffff;">
@@ -425,9 +308,9 @@
             체크인 날짜별 잔여 객실 · 조식 포함 · 무료취소 기한 사전 확인 권장
           </td>
           <td style="padding:11px 12px; border:1px solid #e2e8f0; text-align:center;">
-            <a href="https://kr.trip.com/hotels/list?city=6908&amp;display=%EC%A7%84%EC%A3%BC&amp;optionId=6908&amp;optionType=City&amp;optionName=%EC%A7%84%EC%A3%BC&amp;allianceid=6574450&amp;sid=336748469&amp;trip_sub1=slow_wizztour&amp;curr=KRW&amp;locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
+            <a href="https://kr.trip.com/hotels/list?city=6908&amp;display=%EC%A7%84%EC%A3%BC&amp;keyword=%EC%A7%84%EC%A3%BC%EC%97%AD%20%ED%98%B8%ED%85%94&amp;searchWord=%EC%A7%84%EC%A3%BC%EC%97%AD%20%ED%98%B8%ED%85%94&amp;allianceid=6574450&amp;sid=336748469&amp;trip_sub1=slow_wizztour&amp;curr=KRW&amp;locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
                style="display:inline-block; background:#ea580c; color:#ffffff !important; font-weight:700; font-size:12.5px; padding:8px 12px; border-radius:8px; text-decoration:none;">
-              진주 역세권·가성비 호텔 보기 →
+              진주 역세권 호텔 검색 →
             </a>
           </td>
         </tr>
@@ -437,46 +320,34 @@
 
   
 
-  <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; font-size:13.2px; color:#78350f; margin:10px 0 16px 0; line-height:1.6;">
-    💡 <strong>왜 앱에서 처음부터 검색하는 것보다 위 무장애 비교표가 유리한가요? (2026년 11월 21일 확인 기준)</strong><br>
-    • <strong>① 30분 검색 피로 해소 (단차·엘리베이터·침대 구조 사전 필터링)</strong>: 일반 숙박 앱에서 '진주 숙소'만 검색하면 계단뿐인 구형 펜션이나 문턱 높은 모텔이 섞여 나옵니다. 위 표는 <strong>엘리베이터·넓은 주차장·1층 동선이 검증된 호텔·리조트 권역</strong>으로 바로 연결됩니다.<br>
-    • <strong>② 희소한 '장애인 객실·저층 패밀리룸' 무료취소 선점</strong>: 호텔당 장애인 전용 객실(Accessible Room)과 1층 온돌/트윈룸은 2~3실뿐이라 주말 2주 전에 가장 먼저 마감됩니다. <strong>무료취소 가능 조건으로 먼저 선점</strong>해 두면 부모님 컨디션이나 날씨로 일정이 바뀌어도 취소 수수료 부담이 없습니다.<br>
-    • <strong>③ 현장 매표소 대기 줄 0분</strong>: 아래 모바일 입장권을 미리 준비하면 휠체어나 유모차를 끌고 매표소 줄을 서지 않고 할인가로 즉시 입장할 수 있습니다.
-  </div>
-
-  <div style="text-align:center;">
-    <a href="https://kr.trip.com/hotels/list?city=6908&amp;display=%EC%A7%84%EC%A3%BC&amp;optionId=6908&amp;optionType=City&amp;optionName=%EC%A7%84%EC%A3%BC&amp;allianceid=6574450&amp;sid=336748469&amp;trip_sub1=slow_wizztour&amp;curr=KRW&amp;locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
-       style="display:inline-block; background:linear-gradient(135deg, #0f766e 0%, #0d9488 100%); color:#ffffff !important; font-size:15.5px; font-weight:800; padding:13px 28px; border-radius:999px; text-decoration:none; box-shadow:0 4px 14px rgba(15,118,110,0.3);">
-      👉 [진주 인접 중심권] 무장애·효도 호텔 객실 요금 전체 비교하기
-    </a>
+  <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; font-size:13.2px; color:#78350f; margin:10px 0 0 0; line-height:1.6;">
+    💡 <strong>무장애·효도 숙소 예약 전 2가지 실전 팁</strong><br>
+    • <strong>① 엘리베이터·무단차 구조 우선 확인</strong>: 구형 펜션·한옥 대신 엘리베이터와 1층 조식당 동선이 검증된 호텔·리조트 위주로 필터링해 두었습니다.<br>
+    • <strong>② 희소한 '장애인 객실·저층 패밀리룸' 무료취소 선점</strong>: 호텔당 장애인 전용 객실(Accessible Room)과 저층 트윈룸은 소수이므로 무료취소 조건으로 먼저 확보해 두면 일정 변경 부담이 없습니다.
   </div>
 </section>
 
       <!-- 세시간전 유심사(usimsa) eSIM & 클룩/마이리얼트립 투어패스 제휴 박스 -->
-      <section id="usim-and-tour-benefits" style="margin:26px 0; padding:20px; background:linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%); border:1px solid #c7d2fe; border-radius:16px;">
+      <section id="usim-and-tour-benefits" style="margin:24px 0; padding:18px 20px; background:linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%); border:1px solid #c7d2fe; border-radius:16px;">
   <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-    <h3 style="margin:0; font-size:18px; color:#1e1b4b; font-weight:800;">
-      🎟️ 진주 무장애 가족 나들이 실속 예약: 대기 0분 모바일 패스 · 대형 렌트카 · KTX 기차표
+    <h3 style="margin:0; font-size:17.5px; color:#1e1b4b; font-weight:800;">
+      🎟️ 진주 입장권·투어 검색 &amp; KTX 휠체어석 공식 안내
     </h3>
     <span style="background:#4f46e5; color:#fff; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px;">
-      클룩·트립닷컴 공식 제휴
+      진주 맞춤 연결
     </span>
   </div>
   <p style="margin:0 0 14px 0; font-size:13.8px; color:#334155; line-height:1.6;">
-    <strong>진주</strong> 현장 매표소에서 휠체어나 유모차를 끌고 줄 서지 않도록 <strong>모바일 입장권·케이블카 패스</strong>를 미리 준비하시고, 접이식 휠체어·유모차가 넉넉히 실리는 <strong>SUV·카니발 렌트카</strong>와 <strong>KTX 휠체어석·가족석</strong> 예매를 한 번에 확인하세요.
+    <strong>진주</strong> 현장 매표소 대기 시간을 줄이는 <strong>모바일 입장권·투어</strong>를 트립닷컴에서 바로 검색하고, 기차 이동 시 <strong>KTX 휠체어석·전동휠체어석</strong>은 코레일 공식 예매에서 안전하게 지정하세요.
   </p>
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
-    <a href="https://3ha.in/r/874431" target="_blank" rel="nofollow sponsored noopener"
+    <a href="https://kr.trip.com/things-to-do/list?keyword=%EC%A7%84%EC%A3%BC&amp;allianceid=6574450&amp;sid=336748469&amp;trip_sub1=slow_wizztour&amp;curr=KRW&amp;locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
        style="text-align:center; background:#4f46e5; color:#ffffff !important; font-weight:800; font-size:13.5px; padding:11px 14px; border-radius:10px; text-decoration:none;">
-      🎟️ [진주] 줄 서지 않는 모바일 입장권·패스 할인 예매
+      🎟️ [진주] 모바일 입장권·투어 바로 검색 →
     </a>
-    <a href="https://3ha.in/r/874439" target="_blank" rel="nofollow sponsored noopener"
-       style="text-align:center; background:#047857; color:#ffffff !important; font-weight:800; font-size:13.5px; padding:11px 14px; border-radius:10px; text-decoration:none;">
-      🚐 휠체어·유모차 넉넉한 SUV/카니발 렌트카 최저가 비교
-    </a>
-    <a href="https://3ha.in/r/874464" target="_blank" rel="nofollow sponsored noopener"
-       style="text-align:center; background:#1e40af; color:#ffffff !important; font-weight:800; font-size:13.5px; padding:11px 14px; border-radius:10px; text-decoration:none;">
-      🚄 부모님 효도·휠체어석 KTX 기차표 예매 (트립닷컴)
+    <a href="https://www.letskorail.com/" target="_blank" rel="noopener"
+       style="text-align:center; background:#0f172a; color:#ffffff !important; font-weight:800; font-size:13.5px; padding:11px 14px; border-radius:10px; text-decoration:none;">
+      🚄 KTX 휠체어석 공식 예매 (코레일) →
     </a>
   </div>
 </section>
@@ -499,12 +370,8 @@
           <li>☑️ <strong>현장 대여 &amp; 상비약</strong>: 복지카드(장애인 주차·할인용), 부모님 상비약, 현장 휠체어·유모차 대여소 위치(주출입구 안내소) 체크</li>
         </ul>
         <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-          <a href="https://kr.trip.com/hotels/list?city=6908&display=%EC%A7%84%EC%A3%BC&optionId=6908&optionType=City&optionName=%EC%A7%84%EC%A3%BC&allianceid=6574450&sid=336748469&trip_sub1=slow_wizztour&curr=KRW&locale=ko-KR" target="_blank" rel="nofollow sponsored noopener"
-             style="display:inline-block; background:#ea580c; color:#fff !important; font-weight:800; font-size:14px; padding:11px 22px; border-radius:999px; text-decoration:none;">
-            🏨 [진주] 무료취소 가능 무장애·효도 숙소 예약하기
-          </a>
-          <a href="https://slow.wizztour.com/index"
-             style="display:inline-block; background:#0f172a; color:#fff !important; font-weight:700; font-size:14px; padding:11px 20px; border-radius:999px; text-decoration:none;">
+          <a href="https://slow.wizztour.com/"
+             style="display:inline-block; background:#0f172a; color:#fff !important; font-weight:700; font-size:14px; padding:11px 22px; border-radius:999px; text-decoration:none;">
             🐢 전국 무장애·효도·유모차 코스 전체 보기
           </a>
         </div>
@@ -521,47 +388,33 @@
     </a>
   </div>
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px;">
-    <a href="https://slow.wizztour.com/posts/spot-126215-barrier-free" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
+    <a href="https://slow.wizztour.com/posts/spot-126215-barrier-free.html" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
           <span style="font-size:11.5px; font-weight:800; color:#0f766e;">📍 경남 · 진주 (확인 6항목)</span>
           <span style="font-size:14.5px; font-weight:800; color:#0f172a; line-height:1.4;">의기사와 의암</span>
           <span style="font-size:12px; color:#64748b;">주차장·경사로·화장실 유무 조회 →</span>
-        </a><a href="https://slow.wizztour.com/posts/spot-127114-barrier-free" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
+        </a><a href="https://slow.wizztour.com/posts/spot-127114-barrier-free.html" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
           <span style="font-size:11.5px; font-weight:800; color:#0f766e;">📍 경남 · 진주 (확인 4항목)</span>
           <span style="font-size:14.5px; font-weight:800; color:#0f172a; line-height:1.4;">금호지</span>
           <span style="font-size:12px; color:#64748b;">주차장·경사로·화장실 유무 조회 →</span>
-        </a><a href="https://slow.wizztour.com/posts/spot-2414696-barrier-free" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
+        </a><a href="https://slow.wizztour.com/posts/spot-2414696-barrier-free.html" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
           <span style="font-size:11.5px; font-weight:800; color:#0f766e;">📍 경남 · 김해 (확인 13항목)</span>
           <span style="font-size:14.5px; font-weight:800; color:#0f172a; line-height:1.4;">김해가야테마파크</span>
           <span style="font-size:12px; color:#64748b;">주차장·경사로·화장실 유무 조회 →</span>
-        </a><a href="https://slow.wizztour.com/posts/spot-661980-barrier-free" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
+        </a><a href="https://slow.wizztour.com/posts/spot-661980-barrier-free.html" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
           <span style="font-size:11.5px; font-weight:800; color:#0f766e;">📍 경남 · 창녕 (확인 9항목)</span>
           <span style="font-size:14.5px; font-weight:800; color:#0f172a; line-height:1.4;">우포늪생태관</span>
           <span style="font-size:12px; color:#64748b;">주차장·경사로·화장실 유무 조회 →</span>
-        </a><a href="https://slow.wizztour.com/posts/spot-533874-barrier-free" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
+        </a><a href="https://slow.wizztour.com/posts/spot-533874-barrier-free.html" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
           <span style="font-size:11.5px; font-weight:800; color:#0f766e;">📍 경남 · 통영 (확인 9항목)</span>
           <span style="font-size:14.5px; font-weight:800; color:#0f172a; line-height:1.4;">통영케이블카</span>
           <span style="font-size:12px; color:#64748b;">주차장·경사로·화장실 유무 조회 →</span>
-        </a><a href="https://slow.wizztour.com/posts/spot-770557-barrier-free" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
+        </a><a href="https://slow.wizztour.com/posts/spot-770557-barrier-free.html" style="display:flex; flex-direction:column; gap:5px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:13px 14px; text-decoration:none; color:inherit;">
           <span style="font-size:11.5px; font-weight:800; color:#0f766e;">📍 경남 · 산청 (확인 8항목)</span>
           <span style="font-size:14.5px; font-weight:800; color:#0f172a; line-height:1.4;">산청한의학박물관</span>
           <span style="font-size:12px; color:#64748b;">주차장·경사로·화장실 유무 조회 →</span>
         </a>
   </div>
 </section>
-
-      <div style="margin-top:24px; padding:20px 18px; background:linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color:#ffffff; border-radius:16px; text-align:center;">
-        <p style="color:#5eead4; font-size:12.5px; font-weight:800; letter-spacing:0.8px; margin:0 0 6px 0;">🕸️ WIZZTOUR 4대 여행 생태계 거미줄 네트워크</p>
-        <h3 style="color:#ffffff; font-size:17px; margin:0 0 8px 0;">함께 비교하면 좋은 WizzTour 공식 자매 사이트</h3>
-        <p style="color:#cbd5e1; font-size:13.5px; margin:0 0 14px 0; line-height:1.55;">
-          진주 지역의 계절 축제 일정, 감성 글램핑·민물낚시 명당 지도, 외국인 동행용 영문 가이드를 한 번에 연결해 보세요.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-          <a href="https://www.wizztour.com" target="_blank" rel="noopener" style="background:#f97316; color:#fff !important; padding:10px 16px; border-radius:999px; text-decoration:none; font-size:13px; font-weight:700;">🎉 전국 축제·당일치기 메인 (wizztour.com)</a>
-          <a href="https://info.wizztour.com" target="_blank" rel="noopener" style="background:#10b981; color:#fff !important; padding:10px 16px; border-radius:999px; text-decoration:none; font-size:13px; font-weight:700;">🏕️ 감성 글램핑·낚시 명당 (info.wizztour.com)</a>
-          <a href="https://info.wizztour.com/festival_map.html" target="_blank" rel="noopener" style="background:#2563eb; color:#fff !important; padding:10px 16px; border-radius:999px; text-decoration:none; font-size:13px; font-weight:700;">🗺️ 전국 레저·축제 전자지도</a>
-          <a href="https://en.wizztour.com" target="_blank" rel="noopener" style="background:#4f46e5; color:#fff !important; padding:10px 16px; border-radius:999px; text-decoration:none; font-size:13px; font-weight:700;">🌐 English Korea Guide (en.wizztour.com)</a>
-        </div>
-      </div>
 
       <div class="sh-ad-slot" style="margin:22px 0; text-align:center; min-height:90px;">
         <!-- slow 하단 -->
@@ -575,5 +428,23 @@
       </div>
     </article>
   </main>
+<footer style="margin-top:40px; border-top:1px solid #e2e8f0; background:#ffffff; color:#64748b; padding:26px 16px 34px; text-align:center; font-size:13px; line-height:1.7;">
+    <div style="max-width:860px; margin:0 auto;">
+      <nav aria-label="WizzTour 자매 사이트" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 16px; margin-bottom:10px; font-weight:700;">
+        <a href="https://slow.wizztour.com/" style="color:#0f766e; text-decoration:none;">무장애·효도 홈</a>
+        <span style="color:#cbd5e1;">·</span>
+        <a href="https://www.wizztour.com" target="_blank" rel="noopener" style="color:#334155; text-decoration:none;">전국 축제·당일치기 (wizztour.com)</a>
+        <span style="color:#cbd5e1;">·</span>
+        <a href="https://info.wizztour.com" target="_blank" rel="noopener" style="color:#334155; text-decoration:none;">캠핑·낚시·공항 포털 (info.wizztour.com)</a>
+        <span style="color:#cbd5e1;">·</span>
+        <a href="https://info.wizztour.com/festival_map.html" target="_blank" rel="noopener" style="color:#334155; text-decoration:none;">전국 레저·축제 지도</a>
+        <span style="color:#cbd5e1;">·</span>
+        <a href="https://en.wizztour.com" target="_blank" rel="noopener" style="color:#334155; text-decoration:none;">English Guide (en.wizztour.com)</a>
+      </nav>
+      <p style="margin:0; font-size:12px; color:#94a3b8;">
+        © WizzTour Slow · 한국관광공사 열린관광·무장애(KorWithService2) 공공데이터 기반 · 제휴 링크를 통한 예약·구매 시 일정액의 수수료를 제공받을 수 있습니다.
+      </p>
+    </div>
+  </footer>
 </body>
 </html>
