@@ -964,11 +964,36 @@ def fetch_kto_stays_for_slow(city: str, subarea_kw: str = "", limit: int = 3) ->
     return stays
 
 
+def _load_tripcom_manual_links() -> dict:
+    """사용자가 직접 생성해 data/tripcom_manual_links.json에 등록한 개별 호텔 트립닷컴 제휴 링크를 로드합니다."""
+    p = os.path.join(DATA_DIR, "tripcom_manual_links.json")
+    if os.path.exists(p):
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            if isinstance(raw, dict):
+                out = {}
+                for k, v in raw.items():
+                    url = str(v or "").strip()
+                    if url.startswith("http"):
+                        ks = str(k).strip()
+                        out[ks] = url
+                        out[re.sub(r"\s+", "", ks)] = url
+                return out
+        except Exception:
+            pass
+    return {}
+
+
+TRIPCOM_MANUAL_LINKS = _load_tripcom_manual_links()
+
+
 def make_slow_hotel_comparison_html(title: str, city: str, hotels: list, check_date_str: str, province: str = "", dest: dict = None) -> str:
     """
     [B안: 한국관광공사 공식 호텔·리조트 사진·정보 카드 메인 + 섹션 하단 트립닷컴 단일 비교 버튼 1개]
     - 한옥/펜션/모텔 100% 차단: 엘리베이터·조식당이 갖춰진 실제 호텔·리조트만 노출
-    - 중복 제휴 버튼 6개 제거 → KTO 공식 사진·주소·전화번호·네이버지도 위치 확인 카드 3장 + 체크 기준표 + 하단 단일 요금 비교 버튼 1개
+    - data/tripcom_manual_links.json에 개별 호텔 제휴 링크가 등록된 경우 자동으로 트립닷컴 직결 버튼 표시
+    - 미등록 호텔은 네이버 지도 위치·후기 보기 + 섹션 하단 도시 전체 비교 버튼 1개 유지
     """
     raw_cards = (dest or {}).get("hotel_cards") or SLOW_CITY_HOTELS_CACHE.get((city or "").strip()) or SLOW_CITY_HOTELS_CACHE.get((province or "").strip()) or []
     hotel_cards = [hc for hc in raw_cards if _is_barrier_free_hotel_candidate(str(hc.get("title") or ""))][:3]
@@ -984,8 +1009,29 @@ def make_slow_hotel_comparison_html(title: str, city: str, hotels: list, check_d
             hc_addr = str(hc.get("addr") or city)
             hc_tel = str(hc.get("tel") or "").strip()
             naver_map_url = f"https://map.naver.com/p/search/{quote(f'{city} {hc_title}'.strip())}"
+            manual_trip_url = TRIPCOM_MANUAL_LINKS.get(hc_title.strip()) or TRIPCOM_MANUAL_LINKS.get(re.sub(r"\s+", "", hc_title), "")
             img_tag = f'<img src="{escape(hc_img)}" alt="{escape(hc_title)} 외관 공식 사진" loading="lazy" style="width:100%; height:148px; object-fit:cover; display:block;">' if hc_img else ""
             tel_line = f'<div style="font-size:12px; color:#475569;">📞 {escape(hc_tel)}</div>' if hc_tel else '<div style="font-size:12px; color:#64748b;">🛏️ 엘리베이터·장애인 객실 여부 사전 문의 권장</div>'
+            if manual_trip_url:
+                cta_block = f"""
+            <div style="margin-top:auto; display:flex; flex-direction:column; gap:5px; padding-top:4px;">
+              <a href="{escape(manual_trip_url)}" target="_blank" rel="nofollow sponsored noopener"
+                 style="display:block; text-align:center; background:#0f766e; color:#ffffff !important; font-weight:800; font-size:12.5px; padding:8px 10px; border-radius:8px; text-decoration:none;">
+                🏨 객실·최저가 확인 (트립닷컴) →
+              </a>
+              <a href="{escape(naver_map_url)}" target="_blank" rel="noopener"
+                 style="display:block; text-align:center; background:#f8fafc; color:#475569 !important; border:1px solid #e2e8f0; font-weight:700; font-size:11.5px; padding:5px 8px; border-radius:6px; text-decoration:none;">
+                🗺️ 위치·후기 지도 보기
+              </a>
+            </div>
+                """.strip()
+            else:
+                cta_block = f"""
+            <a href="{escape(naver_map_url)}" target="_blank" rel="noopener"
+               style="margin-top:auto; display:block; text-align:center; background:#f1f5f9; color:#0f172a !important; border:1px solid #cbd5e1; font-weight:700; font-size:12.5px; padding:7px 10px; border-radius:8px; text-decoration:none;">
+              🗺️ 위치·후기 지도에서 보기 →
+            </a>
+                """.strip()
             hc_items += f"""
         <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; display:flex; flex-direction:column;">
           {img_tag}
@@ -993,10 +1039,7 @@ def make_slow_hotel_comparison_html(title: str, city: str, hotels: list, check_d
             <span style="font-size:11.5px; color:#0f766e; font-weight:800;">📍 {escape(hc_addr[:32])}</span>
             <div style="font-size:15px; font-weight:800; color:#0f172a; line-height:1.35;">{escape(hc_title)}</div>
             {tel_line}
-            <a href="{escape(naver_map_url)}" target="_blank" rel="noopener"
-               style="margin-top:auto; display:block; text-align:center; background:#f1f5f9; color:#0f172a !important; border:1px solid #cbd5e1; font-weight:700; font-size:12.5px; padding:7px 10px; border-radius:8px; text-decoration:none;">
-              🗺️ 위치·후기 지도에서 보기 →
-            </a>
+            {cta_block}
           </div>
         </div>
             """.strip()
