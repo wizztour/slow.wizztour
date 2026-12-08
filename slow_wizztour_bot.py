@@ -964,25 +964,68 @@ def fetch_kto_stays_for_slow(city: str, subarea_kw: str = "", limit: int = 3) ->
     return stays
 
 
+TRIP_DB_SPREADSHEET_ID = os.environ.get("TRIP_DB_SPREADSHEET_ID") or "1SgY6N3ZmGHGcsNBf9LAnpp7zjaqKyt6ekNgam2Glc3U"
+
+
+def _parse_trip_db_sheet_rows(rows: list) -> dict:
+    """트립 DB 시트('호텔' 탭)의 [지역 | 호텔명 | URL] 형식과 ["호텔명": "URL"] 형식을 모두 파싱합니다."""
+    out = {}
+    for row in (rows or []):
+        if not row:
+            continue
+        cells = [str(c or "").strip() for c in row]
+        # 헤더 행 스킵
+        if len(cells) >= 2 and cells[0] in ("지역", "region") and cells[1] in ("호텔명", "호텔", "hotel"):
+            continue
+        name, url = "", ""
+        # 1) B열에 "호텔명": "https://..." 형태가 통째로 들어간 경우
+        if len(cells) >= 2 and "http" in cells[1]:
+            m = re.search(r'"?([^":]+?)"?\s*:\s*"?(https?://[^\s",]+)"?', cells[1])
+            if m:
+                name, url = m.group(1).strip(), m.group(2).strip()
+        # 2) 일반적인 [A:지역, B:호텔명, C:URL] 형태
+        if not url and len(cells) >= 3 and cells[2].startswith("http"):
+            name, url = cells[1].strip().strip('"').strip("'"), cells[2].strip().strip('"').strip("'")
+        if name and url.startswith("http"):
+            out[name] = url
+            out[re.sub(r"\s+", "", name)] = url
+    return out
+
+
 def _load_tripcom_manual_links() -> dict:
-    """사용자가 직접 생성해 data/tripcom_manual_links.json에 등록한 개별 호텔 트립닷컴 제휴 링크를 로드합니다."""
+    """로컬 data/tripcom_manual_links.json + 구글 시트 '트립 DB'(호텔 탭)에서 개별 호텔 트립닷컴 링크를 통합 로드합니다."""
+    out = {}
     p = os.path.join(DATA_DIR, "tripcom_manual_links.json")
     if os.path.exists(p):
         try:
             with open(p, "r", encoding="utf-8") as f:
                 raw = json.load(f)
             if isinstance(raw, dict):
-                out = {}
                 for k, v in raw.items():
                     url = str(v or "").strip()
                     if url.startswith("http"):
                         ks = str(k).strip()
                         out[ks] = url
                         out[re.sub(r"\s+", "", ks)] = url
-                return out
         except Exception:
             pass
-    return {}
+
+    cred_json = os.environ.get("GOOGLE_SHEET_CREDENTIALS")
+    if cred_json and TRIP_DB_SPREADSHEET_ID:
+        try:
+            import gspread
+            from oauth2client.service_account import ServiceAccountCredentials
+            scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
+            creds = ServiceAccountCredentials.from_json_keyfile_dict(json.loads(cred_json), scope)
+            gc = gspread.authorize(creds)
+            ws = gc.open_by_key(TRIP_DB_SPREADSHEET_ID).worksheet("호텔")
+            sheet_links = _parse_trip_db_sheet_rows(ws.get_all_values())
+            if sheet_links:
+                out.update(sheet_links)
+                print(f"✅ [트립 DB 시트 연동] '호텔' 탭에서 개별 호텔 링크 {len(sheet_links)//2}건 로드 완료")
+        except Exception as e:
+            print(f"⚠️ [트립 DB 시트 연동 참고] {e}")
+    return out
 
 
 TRIPCOM_MANUAL_LINKS = _load_tripcom_manual_links()
